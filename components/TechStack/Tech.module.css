@@ -1,0 +1,23 @@
+/* The slanted edge at the top of the contact section of home (Slant in components/Landing/parts.tsx). */
+.csd {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+
+}
+
+
+.csd svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 118px;
+    transform: rotateY(180deg);
+}
+
+.csd .sf {
+    fill: #202225;
+}

@@ -1,0 +1,75 @@
+/* The part of home below the scene (Below.tsx). Solid colours and hard edges; nothing moves by
+   itself (the flood is moved by the scrolling). */
+
+/* the colours of the textbox: darker than the grounds it stands on (#202225 and #2f3136) */
+.root { position: relative; --panel: #141518; --rule: #2e3036; --ink: #e3e5e8; --dim: #9aa0a6; }
+
+/* The flood: two waves that sweep up over the scene ahead of the grey part. They hang on the
+   upper edge of the part and are moved from there by the scrolling (Below.tsx); each is its
+   crests and, under them, a block of its colour tall enough to reach down behind the grey.
+   The waves are wider than the screen, because they slide sideways. So they live in a frame
+   as wide as the screen that cuts off what sticks out: it reaches from as far up as a wave
+   travels (180vh) down to just under the part's upper edge, where the grey takes over.
+   Without the frame a phone lays the whole page out as wide as the waves, and everything
+   fixed to the right edge of the screen (the menu button) ends up out of sight. */
+.flood { position: absolute; top: -180vh; left: 0; z-index: -1; width: 100%; height: calc(180vh + 140px); overflow: hidden; pointer-events: none; }
+.surge { position: absolute; top: 180vh; left: 0; width: 230vw; height: 240vh; }
+.surge svg { display: block; width: 100%; height: 18vh; }
+.surge path { fill: currentColor; }
+.surge::after { content: ''; display: block; height: calc(100% - 18vh); margin-top: -1px; background: currentColor; }
+.surgeBlue { color: #0c8cbf; }
+.surgePink { width: 200vw; color: #b00c3f; }
+
+/* The field with the sound wave: as tall as the old about section, and taller if it has to
+   be. The sound wave keeps the size it had there (it is drawn 110vh high, in the middle of
+   the field), however tall the field gets. */
+.field { position: relative; min-height: 110vh; background: #202225; overflow: hidden; isolation: isolate; }
+.bars { position: absolute; left: 0; top: 50%; width: 100%; height: 110vh; transform: translateY(-50%); }
+.fieldBody { position: relative; max-width: 70rem; margin: 0 auto; padding: 19vh 2rem 20vh; }
+
+/* The textbox: a block in its own tone that hides the sound wave behind it. Two of its corners
+   are cut off, and a thin line, one step lighter than the box (like the line round the old
+   tech stack boxes), runs round it and along the cuts. It is drawn without a border: the box
+   itself has the line's colour, and a second shape, one pixel smaller and in the box's own
+   tone, lies on it. (35.4px is the cut of the inner shape that keeps the line one pixel wide
+   along a 36px cut.) */
+.box { position: relative; isolation: isolate; padding: 3rem 3.2rem 3.2rem; background: var(--rule); color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px)); }
+.box::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - 35.4px) 0, 100% 35.4px, 100% 100%, 35.4px 100%, 0 calc(100% - 35.4px)); }
+.narrow { max-width: 46rem; margin: 0 auto; }
+
+.para { margin: 0; font-size: clamp(1.05rem, 1.22vw, 1.18rem); line-height: 1.7; color: var(--ink); }
+/* a heading in small capitals of the text font (the contact box) */
+.small { margin: 0; font-size: .76rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+/* The about box carries two things over from the old site: the greeting of the old about card
+   with its thick underline (4px, #be185d), and headings as the group labels of the old tech
+   stack (the hash in its colour, white words, a hard blue shadow). Each text stands under its
+   own heading, with room between the texts instead of lines. */
+.hi { margin: 0 0 2.4rem; font-size: 2.25rem; font-weight: 600; line-height: 1.5; color: #fff; }
+.hi span { border-bottom: 4px solid #be185d; }
+.hash { color: rgb(176, 12, 63); }
+.block { margin: 0 0 2.3rem; }
+.label { margin: 0 0 .75rem; font-size: 1.25rem; font-weight: 500; line-height: 1.5; color: #fff; text-shadow: 5px 4px 1px #0c8cbf; }
+/* (the hash itself throws no shadow: it would fill the gap before the words) */
+.label .hash { text-shadow: none; }
+.over { margin-bottom: 1.2rem; }
+.row { display: flex; align-items: baseline; gap: 1rem; margin: 0; padding: .42rem 0; font-size: 1.1rem; color: var(--ink); }
+.what { flex: none; width: 5.6rem; font-size: .92rem; color: var(--dim); }
+
+/* The contacts: behind the old slanted edge (118px high), on a plain ground that is only as
+   tall as the textbox and the remark under it need; both stand in the middle. */
+.contactField { position: relative; background: #2f3136; overflow: hidden; isolation: isolate; }
+.contactBody { position: relative; max-width: 35rem; margin: 0 auto; padding: calc(118px + 7vh) 2rem 9vh; }
+.remark { margin: 3.4rem 0 0; font-size: 1rem; color: #9aa0a6; }
+/* (its link is not broken over two lines) */
+.remark a { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .fieldBody { padding: 15vh 1.1rem 16vh; }
+  .contactBody { padding: calc(118px + 5vh) 1.1rem 8vh; }
+  .box { padding: 1.8rem 1.4rem 2rem; }
+  .what { width: 4.6rem; }
+  .hi { margin-bottom: 1.8rem; font-size: 1.5rem; }
+}
+
