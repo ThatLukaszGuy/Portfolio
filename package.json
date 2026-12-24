@@ -9,9 +9,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@chakra-ui/icons": "2.2.6",
     "@chakra-ui/react": "2.10.10",
-    "@emailjs/browser": "^3.11.0",
     "@emotion/cache": "11.14.0",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
@@ -19,7 +17,6 @@
     "@react-three/cannon": "6.6.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
-    "axios": "^1.4.0",
     "framer-motion": "12.43.0",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -27,7 +24,6 @@
     "react-icons": "5.7.0",
     "react-in-viewport": "1.0.0-beta.10",
     "react-spinners": "0.17.1",
-    "sweetalert2": "^11.7.19",
     "three": "0.187.0",
     "three-stdlib": "2.36.1"
   },

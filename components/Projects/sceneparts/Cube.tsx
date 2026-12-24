@@ -16,7 +16,7 @@ import { useThree } from "@react-three/fiber";
 
 export function Cube(props: any) {
   const group = useRef<THREE.Group>(null);
-  const { nodes, materials, animations } = useGLTF("../models/cube.glb") as any;
+  const { nodes, materials, animations } = useGLTF("/models/cube.glb") as any;
   const { actions } = useAnimations(animations, group);
 
   useEffect(() => {
@@ -269,4 +269,4 @@ export function Cube(props: any) {
   );
 }
 
-useGLTF.preload("models/cube.glb");
+useGLTF.preload("/models/cube.glb");

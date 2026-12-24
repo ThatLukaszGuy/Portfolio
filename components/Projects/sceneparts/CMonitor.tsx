@@ -8,9 +8,11 @@ Title: 3D PBR Dirty Cracked Sci-Fi Monitor
 
 import React, { useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
+import { LiveScreen } from './LiveScreen'
 
-export function CMonitor(props: any) {
-  const { nodes, materials } = useGLTF('../models/c_monitor.glb') as any
+// screen: 'life' or 'growth' shows a live simulation; without it the monitor keeps its original picture
+export function CMonitor({ screen, ...props }: any) {
+  const { nodes, materials } = useGLTF('/models/c_monitor.glb') as any
   return (
     <group {...props} dispose={null} scale={0.6}>
       <mesh
@@ -55,6 +57,15 @@ export function CMonitor(props: any) {
         position={[0, 0, 0.003]}
         scale={0.013}
       />
+      {screen ? (
+        <mesh
+          geometry={nodes.Screen_screen_0.geometry}
+          position={[0, 0, -0.031]}
+          scale={0.013}
+        >
+          <LiveScreen kind={screen} geometry={nodes.Screen_screen_0.geometry} />
+        </mesh>
+      ) : (
       <mesh
         castShadow
         receiveShadow
@@ -63,8 +74,9 @@ export function CMonitor(props: any) {
         position={[0, 0, -0.031]}
         scale={0.013}
       />
+      )}
     </group>
   )
 }
 
-useGLTF.preload('models/c_monitor.glb')
+useGLTF.preload('/models/c_monitor.glb')

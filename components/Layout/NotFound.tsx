@@ -1,39 +1,20 @@
-"use client"
 import React from 'react'
-import styles from './layout.module.css'
-import { 
-  Text,
-  Flex,  
-  Alert,
-  AlertIcon, Badge
-} from '@chakra-ui/react'
-import { FaPhone } from 'react-icons/fa'
-import { GrDocumentText } from 'react-icons/gr'
 import Link from 'next/link'
+import { BunnyMeadow } from './BunnyMeadow'
+import marks from '../Landing/Landing.module.css'
+import s from './NotFound.module.css'
 
-export const NotFound = () => {
-  return (
-    <div className={styles.NotFoundBG}>
-<div className='   grid grid-cols-1 md:grid-cols-2  pt-[100px]  px-[5vh]'>
-            <div className='max-h-[90vh] mb-10  grid grid-cols-1 place-items-center'>
-                <div className='h-[70%]'>
-                <Text fontSize={{md: '7xl', base: '6xl'}} textAlign={{ md: 'left' , base: 'center'}} color='white' className=' font-extrabold landing-header '>...OOPs<br/> </Text>
-                <Text fontSize={{md: '3xl', base: '2xl'}} textAlign={{ md: 'left' , base: 'center'}} color='white' className=' font-extrabold landing-header '>The Page you requested couldn&apos;t be found</Text>
-                <Flex justifyContent={{ md: 'start' , base: 'center'}} flexDirection={'row'}>
-                <Alert bg={'customGray.900'} color={'gray.300'} mt={5} mr={3} variant='left-accent' colorScheme='tailwindPink'>
-                  <AlertIcon />
-                      <Text>Try double checking the url you entered or simply return home. The original Link might have been moved or edited. You may also check out the <Link href={'/issues'}><Badge  colorScheme='tailwindPink' variant='solid' >Issues</Badge></Link>  section
-                      </Text>
-                </Alert>
-
-                </Flex>
-
-                </div>
-            </div>
-            <div className='hidden  h-[90vh] md:grid grid-cols-1 place-items-center'>
-                <div></div>
-            </div>
-        </div>  
+// The page for an address that does not exist: exactly one screen, the bunnies' meadow behind
+// it (BunnyMeadow.tsx) and the words of the old 404 page over it.
+export const NotFound = () => (
+  <div className={s.page}>
+    <BunnyMeadow />
+    <div className={s.words}>
+      <h1 className={`landing-header ${s.oops}`}>...OOPs</h1>
+      <p className={s.lost}>The Page you requested couldn&apos;t be found</p>
+      <p className={s.hint}>
+        Try double checking the url you entered or simply <Link href='/home' className={`${marks.mark} ${marks.markPink}`}>return home</Link>. The original Link might have been moved or edited.
+      </p>
     </div>
-  )
-}
+  </div>
+)

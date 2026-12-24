@@ -4,7 +4,7 @@ import { useThree } from '@react-three/fiber'
 import { Text} from '@react-three/drei'
 import { animated, useSpring } from '@react-spring/three'
 
-const cFont =  'fonts/alt/eternal.otf'
+const cFont =  '/fonts/alt/eternal.otf'
 
 export default function InfoText() {
 

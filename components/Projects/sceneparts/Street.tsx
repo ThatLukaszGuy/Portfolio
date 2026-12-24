@@ -13,7 +13,7 @@ import { useGLTF } from "@react-three/drei";
 
 
 export function Street(props: any) {
-  const { nodes, materials } = useGLTF("../models/street.glb") as any;
+  const { nodes, materials } = useGLTF("/models/street.glb") as any;
   return (
     <group {...props} dispose={null} position={[0,2,0]}>
       <group scale={0.01}>
@@ -31,4 +31,4 @@ export function Street(props: any) {
   );
 }
 
-useGLTF.preload("models/street.glb");
+useGLTF.preload("/models/street.glb");

@@ -1,8 +1,23 @@
 // 1. Import `extendTheme`
 import { extendTheme } from "@chakra-ui/react"
 
+// the text font of the whole site, loaded in app/layout.tsx, and what is used until it has arrived
+const textFont = 'var(--font-text), -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
+
 // 2. Call `extendTheme` and pass your custom values
 export const theme = extendTheme({
+  fonts: {
+    body: textFont,
+    heading: textFont,
+  },
+  // The page behind everything is black, like the scenes. It shows where a phone lets a page
+  // be pulled past its top or bottom edge, and behind the phone's browser bars. (Without this
+  // the library paints it white, whatever styles/globals.css says.)
+  styles: {
+    global: {
+      body: { bg: 'black' },
+    },
+  },
   components: {
     Button: {
         variants: {

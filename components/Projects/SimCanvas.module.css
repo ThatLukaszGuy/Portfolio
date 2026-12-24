@@ -1,0 +1,13 @@
+/* The picture of a monitor, flat (SimCanvas.tsx). Whoever uses it gives it its size and place. */
+.picture { position: relative; overflow: hidden; }
+/* (Neither canvas takes the pointer or a finger: the site switches touch gestures off on every
+   canvas, for the 3D scenes, and on these that would mean a swipe on the picture does not
+   scroll the page.) */
+.squares, .glow, .soft { pointer-events: none; }
+/* the large canvas with the squares */
+.squares { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The small picture, which the page stretches over the grid (SimCanvas.tsx sets place and size).
+   glow: under the squares of life, blurred, the glow of a screen.
+   soft: the growth itself, enlarged smoothly by the browser. */
+.glow, .soft { position: absolute; display: block; }
+.glow { opacity: .6; }

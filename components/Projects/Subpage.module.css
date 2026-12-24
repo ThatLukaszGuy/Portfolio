@@ -1,0 +1,145 @@
+/* The pages behind the alley's monitors (Subpage.tsx, ProjectList.tsx, ProjectPage.tsx). The
+   ground is the near black of a monitor's screen seen from right in front of it. Each page has
+   the accent home gives its link: blue for the projects, the wine red for research; every accent
+   of a page is in that colour. Solid colours, hard edges. The text is set in the old site's own
+   manner: a hash before headings and titles, hard shadows, thick underlines, cards. */
+.page { --ground: #000105; --line: #1c1e27; --ink: #e3e5e8; --dim: #9aa0a6; min-height: 100vh; background: var(--ground); color: var(--ink); }
+/* (the second colour is the lower of the two plates under "View repo") */
+.life { --accent: #0c8cbf; --accent2: #0c7ca8; }
+.growth { --accent: #b31a57; --accent2: #cf276a; }
+.content { max-width: 56rem; margin: 0 auto; padding: 4.5rem 1.5rem 6rem; }
+.hash { color: var(--accent); }
+
+/* "coming soon", with the blinking block of home's texts after it */
+.soon { margin: 0; font-size: 1.25rem; color: var(--dim); }
+.caret { display: inline-block; width: .5em; height: 1em; margin-left: .3em; vertical-align: -.14em; background: var(--accent); animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+
+/* The page of one project (ProjectPage.tsx): a strip of the monitor's picture across the top,
+   then the way back, the name (with the thick underline of the old section headings) and the one
+   line, in the same column as what follows. */
+.top { position: relative; }
+.strip { height: 26vh; min-height: 10rem; }
+.heading { max-width: 56rem; margin: 0 auto; padding: 3.2rem 1.5rem 0; }
+.top + .content { padding-top: 2.8rem; }
+.back { display: inline-block; margin: 0 0 1.5rem; font-size: .95rem; color: var(--dim); text-decoration: none; transition: color .15s ease; }
+.back:hover, .back:focus-visible { color: #fff; }
+.pageTitle { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 600; line-height: 1.32; color: #fff; }
+.pageTitle span { border-bottom: 4px solid var(--accent); }
+.lead { margin: 1.1rem 0 0; max-width: 42rem; font-size: 1.25rem; line-height: 1.6; color: var(--ink); }
+.tldrText { margin: 0; font-size: 1.1rem; line-height: 1.7; color: var(--ink); white-space: pre-line; }
+.text { margin: 0 0 1.1rem; max-width: 42rem; font-size: 1.1rem; line-height: 1.7; color: var(--ink); }
+.out { margin: 2.6rem 0 0; font-size: 1.1rem; }
+/* A link in the text: white words over a line in the page's colour (solid on the blue pages,
+   dashed on the pink ones, like the two underlined words of the old home); under the pointer
+   the words take the colour and rise by 2px. (It comes after .back on purpose: the way back is
+   both, and the link's colour and movement win.) */
+.link { position: relative; top: 0; padding: 0 0 1px; color: #fff; text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: color .2s ease-in-out, top .2s ease-in-out; }
+.growth .link { border-bottom-style: dashed; }
+.link:hover, .link:focus-visible { top: -2px; color: var(--accent); outline: none; }
+/* a link that keeps quiet until the pointer is on it (who made a model, and its licence) */
+.quiet { color: inherit; text-decoration: none; transition: color .2s ease-in-out; }
+.quiet:hover, .quiet:focus-visible { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; outline: none; }
+/* A heading within a page (the credits): hash, white words and a hard shadow in the page's colour,
+   as the old group labels had. It is also where the footer's "Attributions" leads
+   (/projects/this-site#credits), and stops this far below the top edge, clear of the fixed nav. */
+.label { margin: 4.2rem 0 1.4rem; font-size: 1.25rem; font-weight: 500; line-height: 1.5; color: #fff; text-shadow: 5px 4px 1px var(--accent); scroll-margin-top: 6.5rem; }
+/* (the hash itself throws no shadow: it would fill the gap before the words) */
+.label .hash { text-shadow: none; }
+.changes { display: block; margin-top: .3rem; font-size: .98rem; }
+
+/* The panel: two corners cut off and a thin line round it, drawn as the picture frames are (the
+   panel has the line's colour, and a shape one pixel smaller, in the ground's colour, lies on it).
+   The projects, a project's short version and the credits stand in panels. */
+.panel { --cut: 18px; position: relative; display: block; isolation: isolate; margin: 0; padding: 1.4rem 1.6rem 1.5rem; background: var(--line);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.panel::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--ground);
+  clip-path: polygon(0 0, calc(100% - var(--cut) + .6px) 0, 100% calc(var(--cut) - .6px), 100% 100%, calc(var(--cut) - .6px) 100%, 0 calc(100% - var(--cut) + .6px)); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.cardTitle { display: block; margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.3; color: #fff; }
+.cardText { display: block; margin-top: .4rem; font-size: 1.05rem; line-height: 1.6; color: var(--dim); }
+/* A card that is a link (a project in the list). Its plate has the panel's shape and lies exactly
+   under it, unseen, until the pointer comes: then it steps out, down and to the right. */
+.card { position: relative; display: grid; isolation: isolate; color: inherit; text-decoration: none; }
+.card::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: var(--accent);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: transform .15s ease, opacity 0s .15s; }
+.card:hover::before, .card:focus-visible::before { opacity: 1; transform: translate(5px, 5px); transition: transform .15s ease, opacity 0s; }
+.card:focus-visible { outline: none; }
+/* the short version of a project, and one credit */
+.tldrPanel { max-width: 42rem; margin-top: 1.9rem; }
+.tldrPanel .cardTitle { margin-bottom: .5rem; font-size: 1.15rem; }
+.creditCard { font-size: 1.02rem; line-height: 1.7; color: var(--dim); }
+.creditCard .cardTitle { margin-bottom: .35rem; font-size: 1.15rem; line-height: 1.5; }
+
+/* The one button of a page ("View repo"): the dark plate of the clip's button; under the pointer
+   its line takes the page's colour and two hard plates step out under it, as the two hard
+   shadows of the old pink button did. */
+.button { --edge: #6f757f; --cut: 10px; position: relative; display: inline-block; isolation: isolate; color: #fff; text-decoration: none; }
+.button::before, .button::after { content: ''; position: absolute; inset: 0; opacity: 0;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  transition: transform .15s ease, opacity 0s .15s; }
+.button::before { z-index: -1; background: var(--accent); }
+.button::after { z-index: -2; background: var(--accent2); }
+.button:hover::before, .button:focus-visible::before { opacity: 1; transform: translate(5px, 5px); transition: transform .15s ease, opacity 0s; }
+.button:hover::after, .button:focus-visible::after { opacity: 1; transform: translate(10px, 10px); transition: transform .15s ease, opacity 0s; }
+.button:focus-visible { outline: none; }
+.buttonFace { position: relative; display: block; isolation: isolate; padding: .72rem 1.5rem .78rem; background: var(--edge); font-size: 1.05rem; font-weight: 600; line-height: 1.3;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  transition: background-color .15s ease; }
+.buttonFace::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--ground);
+  clip-path: polygon(0 0, calc(100% - var(--cut) + .6px) 0, 100% calc(var(--cut) - .6px), 100% 100%, calc(var(--cut) - .6px) 100%, 0 calc(100% - var(--cut) + .6px)); }
+.button:hover .buttonFace, .button:focus-visible .buttonFace { background: var(--accent); }
+
+/* A project's pictures (Shot in ProjectPage.tsx) and clips (Clip.tsx) stand in one frame: two
+   corners cut off and a thin line round it, as the boxes of home have. The frame has the
+   line's colour, and what is in it is cut one pixel smaller, so the line follows the cuts. */
+.clip, .shot { margin: 2.2rem 0 2.6rem; }
+.caption { margin: 0 0 .7rem; font-size: 1.05rem; font-weight: 600; color: #fff; }
+.frame { --cut: 28px; position: relative; padding: 1px; background: var(--line);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.frame > video, .frame > img { display: block; width: 100%; height: auto; background: var(--ground);
+  clip-path: polygon(0 0, calc(100% - var(--cut) + .6px) 0, 100% calc(var(--cut) - .6px), 100% 100%, calc(var(--cut) - .6px) 100%, 0 calc(100% - var(--cut) + .6px)); }
+.film { aspect-ratio: 1440 / 900; cursor: pointer; }
+/* The one control of a clip, in the middle of its frame: play or pause. A dark plate with the
+   same cut corners, a thin line round it and a drawn sign in the page's colour, no words; under
+   the pointer the line takes the page's colour too. (The line is the button's own colour and
+   the plate lies on it one pixel smaller, as in the frame.) While the clip runs the button is
+   out of the way and comes back under the pointer; on a touch screen a tap on the picture pauses. */
+.toggle { --edge: #6f757f; position: absolute; left: 50%; top: 50%; width: 4.6rem; height: 3.3rem; margin: -1.65rem 0 0 -2.3rem; display: grid; place-items: center; padding: 0;
+  border: 0; isolation: isolate; background: var(--edge); color: var(--accent); cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: opacity .15s ease, background-color .15s ease; }
+.toggle::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--ground);
+  clip-path: polygon(0 0, calc(100% - 9.4px) 0, 100% 9.4px, 100% 100%, 9.4px 100%, 0 calc(100% - 9.4px)); }
+.toggle svg { width: 1rem; height: 1rem; fill: currentColor; }
+.toggle:hover, .toggle:focus-visible { background: var(--accent); outline: none; }
+.running { opacity: 0; }
+.frame:hover .running, .running:focus-visible { opacity: 1; }
+@media (hover: none) { .frame:hover .running { opacity: 0; } }
+@media (max-width: 760px) { .toggle { width: 3.9rem; height: 2.8rem; margin: -1.4rem 0 0 -1.95rem; } }
+
+/* How far down a project's page one is (ScrollRail.tsx): a thin line at the right edge, in the
+   middle of the screen's height, that fills with the page's colour from the top. */
+.rail { position: fixed; right: 18px; top: 50%; width: 2px; height: 30vh; margin-top: -15vh; background: #343846; pointer-events: none; }
+.railFill { width: 100%; height: 100%; background: var(--accent); transform-origin: 50% 0; }
+
+/* (the hover and focus forms are listed too: they set their own transition, which would win) */
+@media (prefers-reduced-motion: reduce) {
+  .back, .link, .quiet, .toggle, .card::before, .button::before, .button::after, .buttonFace,
+  .card:hover::before, .card:focus-visible::before, .button:hover::before, .button:focus-visible::before,
+  .button:hover::after, .button:focus-visible::after { transition: none; }
+}
+@media (max-width: 760px) {
+  .rail { right: 6px; }
+  .content { padding: 3rem 1.1rem 4.5rem; }
+  .heading { padding: 2.4rem 1.1rem 0; }
+  .strip { height: 22vh; }
+  .cards { grid-template-columns: 1fr; }
+  .panel { padding: 1.2rem 1.2rem 1.3rem; }
+  .cardTitle { font-size: 1.3rem; }
+}

@@ -1,0 +1,21 @@
+/* The hero of the two pages behind the alley's monitors (SimHero.tsx): the monitor's picture,
+   flat, as large as the first screen. Solid colours and hard edges only. The ground colour and
+   the page's own colour come from the page (Subpage.module.css). */
+.hero { position: relative; height: 100vh; overflow: hidden; isolation: isolate; background: var(--ground); color: #fff; }
+.hero .canvas { position: absolute; inset: 0; }
+
+/* The words stand straight on the picture, bottom left. Nothing lies behind them: every letter
+   has an edge in the ground's colour, so the picture stops just short of it. (The edge is a
+   stroke drawn under the letter's own fill.) */
+/* (On a phone the hero is higher than what the browser shows while its bars are up; the second
+   "bottom" lifts the words by that much, so that they stay in sight.) */
+.words { position: absolute; left: calc(4vw + 1.3rem); bottom: calc(6vh + 1rem); bottom: calc(100vh - 100svh + 6vh + 1rem); }
+.title { margin: 0; font-size: clamp(2.4rem, 5.6vw, 4.6rem); font-weight: 400; line-height: 1; letter-spacing: .04em; white-space: nowrap; color: #fff;
+  paint-order: stroke fill; -webkit-text-stroke: .1em var(--ground); }
+/* the two small lines: the way back out to the alley above the title, "scroll down" (as on home) below it */
+.out, .hint { display: flex; align-items: center; gap: .7rem; font-size: 14px; font-weight: 400; color: #fff;
+  paint-order: stroke fill; -webkit-text-stroke: 5px var(--ground); }
+.out svg, .hint svg { overflow: visible; stroke: var(--ground); stroke-width: 300px; paint-order: stroke fill; }
+.out { width: fit-content; margin: 0 0 1.1rem; text-decoration: none; transition: color .15s ease; }
+.out:hover, .out:focus-visible { color: var(--accent); }
+.hint { margin: 1.1rem 0 0; }

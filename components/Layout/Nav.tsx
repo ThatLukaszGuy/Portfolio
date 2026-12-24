@@ -1,14 +1,24 @@
 "use client"
 import React,{useState} from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Slide,useDisclosure } from '@chakra-ui/react'
 import { HiOutlineMenu } from 'react-icons/hi'
+import { GITHUB_URL, HANDLE } from '../../const'
+import { leaveThroughScreen } from '../Projects/screenPassage'
 
 export const Nav = () => {
   
   const [showMobileMenu, setShowMobileMenu] = useState(false)
 
   const { isOpen, onToggle } = useDisclosure()
+  const pathname = usePathname()
+
+  // On home, "Home" is a place on the page like "Contact": it goes back to the top. (By
+  // itself a link to the address one is already at does nothing.)
+  const backToTop = () => {
+    if (window.location.pathname === '/home') window.scrollTo({ top: 0 })
+  }
 
   let mobileNav;
   let mobileOverlay;
@@ -18,11 +28,11 @@ export const Nav = () => {
     <div className='mobileNav z-50 mobileNavMain h-screen w-[80vw] bg-gray-900   top-[0px] fixed'>
       
       <div className='flex h-screen items-center space-y-[30px] mt-[35vh] flex-col '>
-        <Link href={'/home'} className='text-white z-50 hover:text-gray-200 pinkTS'>  Home</Link>
+        <Link href={'/home'} onClick={() => { backToTop(); setShowMobileMenu(false) }} className='text-white z-50 hover:text-gray-200 pinkTS'>  Home</Link>
 
-        <Link href={'/projects'} className='text-white z-50 hover:text-gray-200 pinkTS'>  Projects</Link>
+        <Link href={'/projects'} onClick={(event) => { leaveThroughScreen(event, pathname); setShowMobileMenu(false) }} className='text-white z-50 hover:text-gray-200 pinkTS'>  Projects</Link>
 
-        <Link href={'/contact'} className='text-white z-50 hover:text-gray-200 pinkTS'>  Contact</Link>
+        <Link href={'/home#contact'} onClick={() => setShowMobileMenu(false)} className='text-white z-50 hover:text-gray-200 pinkTS'>  Contact</Link>
       </div>
     
     </div>
@@ -39,7 +49,7 @@ export const Nav = () => {
     <div>
         <ul>
           <li>
-            <a rel='noreferrer' href='https://github.com/ThatLukaszGuy' target={'_blank'} className='a z-50 fixed top-left sm:top-[30px]  l-git text-white hover:text-gray-200'>@ThatLukaszGuy</a>
+            <a rel='noreferrer' href={GITHUB_URL} target={'_blank'} className='a z-50 fixed top-left sm:top-[30px]  l-git text-white hover:text-gray-200'>{'@' + HANDLE}</a>
           </li>
         </ul>
           
@@ -48,16 +58,17 @@ export const Nav = () => {
           <ul className=''>
 
             <li>
-              <Link href={'/home'} className=' fixed z-50 hover:text-gray-200 top-right l2  right-[180px]  text-white'>Home</Link>
+              <Link href={'/home'} onClick={backToTop} className=' fixed z-50 hover:text-gray-200 top-right l2  right-[189px]  text-white'>Home</Link>
             </li>
 
             <li>
 
-              <Link href={'/projects'} className=' fixed z-50 hover:text-gray-200 top-right l3 right-[120px] text-white'>Projects</Link>
+              {/* (on a page behind one of the alley's monitors it leads out through that screen, screenPassage.ts) */}
+              <Link href={'/projects'} onClick={(event) => leaveThroughScreen(event, pathname)} className=' fixed z-50 hover:text-gray-200 top-right l3 right-[124px] text-white'>Projects</Link>
             </li>
               
             <li>
-              <Link href={'/contact'} className=' fixed z-50 hover:text-gray-200 top-right l4 right-[60px] text-white'>Contact</Link>
+              <Link href={'/home#contact'} className=' fixed z-50 hover:text-gray-200 top-right l4 right-[60px] text-white'>Contact</Link>
             </li>
 
 

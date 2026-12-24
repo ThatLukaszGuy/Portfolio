@@ -1,0 +1,8 @@
+/* The picture of a monitor laid over the whole view while you go into it (ScreenVeil.tsx sets
+   how much of it shows). It lies above the page but under the navigation: it comes before the
+   page in the document and has the navigation's own level, so the navigation, which comes
+   later, stays on top. */
+/* (As high as the alley's canvas and the hero it leads to, which are both 100vh: on a phone
+   that is more than what is visible while the browser's bars show, and the three must agree.) */
+.veil { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; background: #000105; opacity: 0; pointer-events: none; }
+.veil .picture { position: absolute; inset: 0; }

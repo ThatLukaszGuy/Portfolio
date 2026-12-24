@@ -9,7 +9,7 @@ import { useBox } from '@react-three/cannon'
 
 export function Head(props: any) {
     const group = useRef<any>(null);
-    const { nodes, materials, animations } = useGLTF("models/head_model.glb") as any;
+    const { nodes, materials, animations } = useGLTF("/models/head_model.glb") as any;
     const { actions } = useAnimations(animations, group);
     const [boxRef,boxApi] = useBox(() => ({ mass: 10000, position: [-3,5,-0.4], rotation: [0, 1.2, 0], ...props}))
   
@@ -2058,7 +2058,7 @@ export function Head(props: any) {
   )
 }
 
-useGLTF.preload('models/head_model.glb')
+useGLTF.preload('/models/head_model.glb')
 
 
 

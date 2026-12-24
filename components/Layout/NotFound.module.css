@@ -1,0 +1,27 @@
+/* The 404 page (NotFound.tsx): exactly as large as the screen, no more and no less (dvh follows
+   a phone's bars; vh is for browsers that do not know it). The navigation lies over it. */
+.page { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #000105; isolation: isolate; }
+
+/* the meadow fills it; its canvas is drawn at one pixel per art pixel and shown enlarged with
+   hard edges (crisp-edges for Firefox, pixelated for the rest) */
+.meadow { position: absolute; inset: 0; overflow: hidden; }
+.canvas { display: block; image-rendering: crisp-edges; image-rendering: pixelated; }
+
+/* The words of the old 404 page, upper left, over the night sky. They let the pointer through
+   to the bunnies, except on the link. */
+.words { position: absolute; left: calc(4vw + 1.3rem); top: 20vh; max-width: 34rem; pointer-events: none; }
+.words a { pointer-events: auto; }
+.oops { margin: 0; font-size: clamp(3.4rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; color: #fff; }
+/* (only the first line is in the display font; the subtitle is in the text font) */
+.lost { margin: .8rem 0 0; font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 600; line-height: 1.35; color: #fff; }
+/* the hint in a dark panel with two corners cut off and a thin line round it, as the site's other
+   boxes (the panel has the line's colour, a shape one pixel smaller lies on it) */
+.hint { --cut: 16px; position: relative; isolation: isolate; margin: 1.7rem 0 0; padding: 1rem 1.25rem 1.1rem; background: #1c1e27;
+  font-size: 1.02rem; line-height: 1.65; color: #9aa0a6;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.hint::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: #0b0c11;
+  clip-path: polygon(0 0, calc(100% - var(--cut) + .6px) 0, 100% calc(var(--cut) - .6px), 100% 100%, calc(var(--cut) - .6px) 100%, 0 calc(100% - var(--cut) + .6px)); }
+
+@media (max-width: 760px) {
+  .words { left: 1.1rem; right: 1.1rem; top: 14vh; max-width: none; }
+}
