@@ -9,6 +9,8 @@ export type Project = {
   // in it is a line break on the page); leave it out and the page has none
   tldr?: string
   github: string
+  // what the button to the code says; without it: "View repo"
+  repoLabel?: string
 }
 
 export const projects: Project[] = [
@@ -22,12 +24,13 @@ export const projects: Project[] = [
   {
     slug: 'this-site',
     name: 'This site :)',
-    summary: `Originally a classic portfolio website from 2022 with a lot work put into it. With everything from design,
+    summary: `Originally a classic portfolio website from 2022 with a lot of work put into it. With everything from design,
 direction, modelling, animations and Blender work to programming`,
-    tldr: `Originally meant as my project to wrap up webdev and portofolio website for freelance work, it has evolved considerably on the 3D and stylizing side while still keeping the same feel just being a bit more representative of my current goals
+    tldr: `Originally meant as my project to wrap up webdev and portfolio website for freelance work, it has evolved considerably on the 3D and stylizing side while still keeping the same feel just being a bit more representative of my current goals
     
     PS: see /404 for an easter egg`,
     github: SITE_REPO_URL,
+    repoLabel: 'View source code',
   },
 ]
 

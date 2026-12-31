@@ -1,0 +1,13 @@
+/* A page that is only text (TextPage.tsx): one flat ground, the tone home's about texts stand on
+   (--panel in Landing/Below.module.css), with the text in one column clear of the nav. */
+.page { min-height: 100vh; padding: 8.5rem 2rem 6rem; background: var(--panel); }
+.page .lead { margin: 0 0 2.6rem; }
+.sections p + p { margin-top: .9rem; }
+.sections > :last-child { margin-bottom: 0; }
+/* (a section that is jumped to stops clear of the nav) */
+.sections section { scroll-margin-top: 6.5rem; }
+.spacer { height: 0; margin: 3.8rem 0 3.6rem; border: 0; border-top: 1px solid var(--rule); }
+
+@media (max-width: 760px) {
+  .page { padding: 6.5rem 1.1rem 4rem; }
+}

@@ -7,7 +7,7 @@ export const EMAIL = 'ljakubowski@ethz.ch'
 // The lines at the bottom left of the home scene. The second one is your status: change it by
 // hand as your studies move on. A line break here is a line break on the page.
 export const HOME_INTRO = `Hi! I'm Łukasz, a CS student at ETH Zürich
-Currently in my Bsc 6th semester and doing research :)`
+Currently in my 6th BSc semester and doing research :)`
 // The text that stands beside the statue once it has moved aside.
 export const HOME_ASIDE = "I’m interested in machine learning and through it complex systems, especially in biology and neuroscience. I also like building things with graphics, 3D and simulations."
 // The texts in the box below the home scene, one for each of its headings, and its last line.
@@ -25,6 +25,16 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/%C5%82ukasz-jakubowski-
 
 // places your texts link to
 export const ETH_URL = 'https://ethz.ch/en.html'
+// (the two companies named on the legal page)
+export const VERCEL_PRIVACY_URL = 'https://vercel.com/legal/privacy-notice'
+export const GOOGLE_PRIVACY_URL = 'https://policies.google.com/privacy'
+// (the Swiss laws named there, in English: data protection act and ordinance, telecommunications
+// act, copyright act; and the license of this site's code)
+export const DATA_PROTECTION_ACT_URL = 'https://www.fedlex.admin.ch/eli/cc/2022/491/en'
+export const DATA_PROTECTION_ORDINANCE_URL = 'https://www.fedlex.admin.ch/eli/cc/2022/568/en'
+export const TELECOMMUNICATIONS_ACT_URL = 'https://www.fedlex.admin.ch/eli/cc/1997/2187_2187_2187/en'
+export const COPYRIGHT_ACT_URL = 'https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/en'
+export const MIT_LICENSE_URL = 'https://opensource.org/license/mit'
 
 // repositories
 export const SITE_REPO_URL = 'https://github.com/ThatLukaszGuy/Portfolio'
@@ -43,10 +53,10 @@ export const FULL_NAME = 'Łukasz Jakubowski'
 export const FULL_NAME_PLAIN = 'Lukasz Jakubowski'
 // where the site lives (previews and search engines need full addresses)
 export const SITE_URL = 'https://www.thatlukaszguy.dev'
-// The title of home. Every other page gets "<its title><TITLE_JOIN><FULL_NAME>".
-// Other options: FULL_NAME alone; `${FULL_NAME} (${HANDLE})`
-export const SITE_TITLE = `${FULL_NAME} CS student at ETH Zürich`
-// what stands between a page's title and your name ("Projects | Łukasz Jakubowski"); other options: ' - ', ' '
+// The title of home. In the browser tab every other page is called by its own word alone
+// ("Projects", "Research", a project's name).
+export const SITE_TITLE = `${FULL_NAME}`
+// Only on link cards: what stands between a page's own title and your name ("Projects | Łukasz Jakubowski")
 export const TITLE_JOIN = ' | '
 // The line under the title, for home and for every page that has no line of its own in SHARE below.
 // Other options: HOME_ABOUT; `I'm Łukasz, a CS student at ETH Zürich. ${HOME_ASIDE}`
