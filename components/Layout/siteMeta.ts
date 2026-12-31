@@ -18,24 +18,22 @@ export const siteMeta = {
   manifest: '/icons/site.webmanifest',
 }
 
-// a page's title followed by your name, as every page but home has it
-export const titleOf = (name: string) => `${name}${TITLE_JOIN}${FULL_NAME}`
-
 // What a page says about itself to search engines and to apps that show a preview card when a
 // link to it is sent. A page listed in SHARE (const.ts) has its own card; any other page shows
-// home's card (title, line, picture), and "tab" is then the name its browser tab shows. Every
+// home's card (title, line, picture), and "tab" is then the name its browser tab shows. The tab
+// has the page's word alone, the card adds your name to it (home's is your name itself). Every
 // page builds its whole set here, because a page that sets only some of these would keep the
 // rest from the layout.
 export const pageMeta = (page: string, tab?: string): Metadata => {
   const own = SHARE[page]
   const share = own ?? SHARE['/home']
-  const title = own?.title ? titleOf(own.title) : SITE_TITLE
+  const title = own?.title ? `${own.title}${TITLE_JOIN}${FULL_NAME}` : SITE_TITLE
   // (written texts may hold line breaks; a description is one line)
   const description = (share.description ?? SITE_DESCRIPTION).replace(/\s+/g, ' ').trim()
   const image = { url: share.image, width: 1200, height: 630, alt: share.imageAlt, type: 'image/jpeg' }
   return {
     metadataBase: new URL(SITE_URL),
-    title: { absolute: tab ? titleOf(tab) : title },
+    title: { absolute: tab ?? own?.title ?? SITE_TITLE },
     description,
     keywords: SITE_KEYWORDS,
     authors: [{ name: FULL_NAME, url: '/home' }],

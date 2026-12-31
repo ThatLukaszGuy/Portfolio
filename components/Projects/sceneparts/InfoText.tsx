@@ -25,7 +25,7 @@ export default function InfoText() {
   
     return (
       <>
-        <AnimatedText color={'#ffffff'}  depthTest={false} material-toneMapped={false} font={cFont} fontSize={0.005 * width}  {...headSpring}> &lt;- Swipe to Discover -&gt; </AnimatedText>
+        <AnimatedText color={'#ffffff'}  depthTest={false} material-toneMapped={false} font={cFont} fontSize={0.005 * width}  {...headSpring}> &lt;- Drag to Discover -&gt; </AnimatedText>
 
 
   

@@ -30,7 +30,7 @@ export const ProjectPage = ({ project, children }: { project: Project, children?
     <div className={s.content}>
       {children}
       <p className={s.out}>
-        <a className={s.button} href={project.github} target='_blank' rel='noreferrer'><span className={s.buttonFace}>View repo</span></a>
+        <a className={s.button} href={project.github} target='_blank' rel='noreferrer'><span className={s.buttonFace}>{project.repoLabel ?? 'View repo'}</span></a>
       </p>
     </div>
     <ScrollRail />

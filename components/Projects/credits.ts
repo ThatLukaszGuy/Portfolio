@@ -1,5 +1,6 @@
-// Third-party 3D models used in the two scenes. All four are licensed CC BY 4.0, which asks for
-// title, author, source, licence and a note on what was changed.
+// Third-party 3D models used in the two scenes, and the one of the 2022 version, which is
+// seen in its clip. All are licensed CC BY 4.0, which asks for title, author, source, licence and
+// a note on what was changed.
 export const licence = {
   name: 'CC BY 4.0',
   url: 'https://creativecommons.org/licenses/by/4.0/',
@@ -33,5 +34,12 @@ export const credits = [
     authorUrl: 'https://sketchfab.com/paul_paul_paul',
     sourceUrl: 'https://sketchfab.com/3d-models/free-skybox-dystopian-alleyway-80ddc539289a4a439c0e3ea4e59e2b84',
     changes: 'Changes: None',
+  },
+  {
+    title: 'Planar head by Oleg Toropygin',
+    author: 'DanP38',
+    authorUrl: 'https://sketchfab.com/DanP38',
+    sourceUrl: 'https://sketchfab.com/3d-models/planar-head-by-oleg-toropygin-7d831ee5b5494ab595c443088e549c59',
+    changes: 'Changes: None (only seen in the 2022 clip)',
   },
 ]
